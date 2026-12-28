@@ -1,0 +1,6 @@
+node_modules/
+dist/
+blender/out/
+__pycache__/
+# Your plan and launch notes. Remove the next line if you want them public.
+BUILD-GUIDE.md

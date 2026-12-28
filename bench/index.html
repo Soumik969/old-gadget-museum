@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <title>A cassette player and an oscilloscope you can use</title>
+    <meta name="description" content="Press play, plug in the cable and watch the music draw itself. Works with your own songs.">
+    <link rel="icon" href="data:,">
+    <style>
+      html, body { margin: 0; height: 100%; background: #17130f; color: #f1e6cc; font: 16px/1.4 system-ui, sans-serif; overflow: hidden; }
+      canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; outline: none; }
+      #status { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; padding: 6px 14px;
+        background: #17130fd9; border-radius: 4px; pointer-events: none; transition: opacity .3s; max-width: 88vw; text-align: center; }
+      #status:empty { opacity: 0; }
+      @media (max-aspect-ratio: 1/1) { #status { bottom: auto; top: max(18px, env(safe-area-inset-top)); } }
+      #controls { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    </style>
+  </head>
+  <body>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <p id="status" role="status">Setting up the bench…</p>
+    <div id="controls" role="group" aria-label="Bench controls"></div>
+    <input id="song" type="file" accept="audio/*" hidden>
+    <noscript>This page needs JavaScript to show the 3D bench.</noscript>
+    <script type="module" src="../src/bench.ts"></script>
+  </body>
+</html>

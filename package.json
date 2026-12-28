@@ -1,0 +1,22 @@
+{
+  "name": "old-gadget-museum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "models": "uv run --no-project --python 3.13 --with bpy==5.3.1 python blender/build.py --preview && npm run squeeze",
+    "squeeze": "gltf-transform optimize blender/out/bench.raw.glb src/models/bench.glb --compress meshopt --flatten false --join false --palette false --instance false --simplify false --prune-attributes false",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
